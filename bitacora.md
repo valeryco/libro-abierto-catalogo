@@ -219,3 +219,30 @@ Arreglo inicial de años: `[1967, 1924, 2006, 2004, 1999, 2007, 1988, 2002]`
 - **¿Cuál aprovecha mejor los datos casi ordenados?** **Insertion Sort**, porque solo desplaza hacia la izquierda los elementos desordenados y corta el ciclo interno apenas encuentra uno menor o igual.
 - **¿Cuál hace siempre la misma cantidad de comparaciones sin importar los datos?** **Selection Sort**, porque siempre recorre todo el subarreglo restante para garantizar que encontró el mínimo ($\frac{n(n - 1)}{2} = 1.999.000$ comparaciones para `n = 2.000`).
 - **¿Por qué los tres son $O(n^2)$ en el peor caso aunque sus mediciones difieran?** Porque cuando los datos están en orden inverso, los tres ejecutan dos ciclos anidados proporcionales a $n$, realizando del orden de $\frac{n(n - 1)}{2}$ operaciones; las diferencias constantes (como menos intercambios en Selection o menos desplazamientos en datos favorables para Insertion) no cambian el orden de crecimiento cuadrático en el peor escenario.
+
+## MiniReto 7: Orden por autor y título — comparadores y estabilidad
+
+### 1. Resultado del experimento en dos pasos (primero `porTitulo`, luego `porAutor`)
+
+- **Bubble Sort (estable):** mantiene los títulos ordenados dentro de cada autor (`Laura Restrepo`: *Delirio*, *Dulce compañía*, *La novia oscura*; `Mario Mendoza`: *Buda Blues*, *Cobro de sangre*).
+- **Insertion Sort (estable):** mantiene exactamente el mismo orden alfabético interno porque solo desplaza elementos estrictamente mayores (`comparar(copia[j], actual) > 0`).
+- **Selection Sort (inestable):** desordena los títulos de `Mario Mendoza`, dejando *Cobro de sangre* antes que *Buda Blues*.
+
+### 2. Traza de por qué Selection Sort rompe el orden interno
+
+1. **Estado tras ordenar por `porTitulo`:**
+   - `[0]` Mario Mendoza — *Buda Blues*
+   - `[1]` Mario Mendoza — *Cobro de sangre*
+   - `[2]` Laura Restrepo — *Delirio*
+   - `[3]` Laura Restrepo — *Dulce compañía*
+   - `[4]` Laura Restrepo — *La novia oscura*
+2. **Primera vuelta de Selection Sort (`i = 0`) ordenando solo por `porAutor`:**
+   - El algoritmo busca el primer autor mínimo alfabéticamente y encuentra `Laura Restrepo` en el índice `2` (*Delirio*).
+   - Intercambia `idx 0` (`Mario Mendoza — Buda Blues`) con `idx 2` (`Laura Restrepo — Delirio`).
+   - Como resultado, *Buda Blues* pasa al índice `2`, quedando **después** de *Cobro de sangre* (`idx 1`), rompiendo el suborden previo por título.
+
+### 3. Definición de estabilidad y ejemplo en la red de bibliotecas
+
+- **Definición:** un algoritmo de ordenamiento es **estable** cuando conserva el orden relativo original entre registros que tienen el mismo valor en la clave por la que se ordena.
+- **Ejemplo en la red Libro Abierto:** si los bibliotecarios tienen el catálogo previamente ordenado por año de publicación (del más antiguo al más reciente) y luego lo ordenan por sede o por autor, un algoritmo estable garantiza que las obras de un mismo autor sigan apareciendo en orden cronológico sin tener que escribir un comparador compuesto nuevo.
+

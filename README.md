@@ -42,3 +42,8 @@ libro-abierto-catalogo/
 - Implementación de `selectionSort` e `insertionSort` en `src/ordenamiento.js` con conteo de comparaciones e intercambios.
 - Incorporación de `casiOrdenado(n, cambios)` en `src/generador.js` para simular catálogos ordenados con novedades recién agregadas.
 - Trazas y comparativa experimental con `2.000` libros en cuatro estados (aleatorio, ordenado, invertido y casi ordenado).
+
+## Avance — MiniReto 7 (Comparadores múltiples y estabilidad)
+
+- Implementación de comparadores `porAutor`, `porTitulo`, `porAutorYTitulo` (con `localeCompare` y `sensitivity: "base"`), `porPrestamosDesc` y el combinador `invertir(comparar)` en `src/ordenamiento.js`.
+- Verificación experimental de estabilidad entre Bubble Sort, Selection Sort e Insertion Sort, documentada con traza en `bitacora.md`.

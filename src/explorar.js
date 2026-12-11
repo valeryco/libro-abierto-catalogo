@@ -163,3 +163,42 @@ for (const { estado, datos } of estados2000) {
 
 console.log("\n=== Comparativa 3 algoritmos (2.000 libros) ===");
 console.table(tabla2000);
+
+// Prueba MiniReto 7: comparadores compuestos, invertir y experimento de estabilidad
+const {
+  porAutor,
+  porTitulo,
+  porAutorYTitulo,
+  porPrestamosDesc,
+  invertir,
+} = require("./ordenamiento");
+
+const inventarioEstabilidad = [
+  { autor: "Laura Restrepo", titulo: "Delirio", anio: 2004 },
+  { autor: "Mario Mendoza", titulo: "Cobro de sangre", anio: 2004 },
+  { autor: "Laura Restrepo", titulo: "Dulce compañía", anio: 1995 },
+  { autor: "Mario Mendoza", titulo: "Buda Blues", anio: 2009 },
+  { autor: "Laura Restrepo", titulo: "La novia oscura", anio: 1999 },
+];
+
+console.log("\n--- Orden directo con porAutorYTitulo ---");
+console.log("Bubble:", bubbleSort(inventarioEstabilidad, porAutorYTitulo).ordenado.map((l) => `${l.autor} - ${l.titulo}`));
+console.log("Selection:", selectionSort(inventarioEstabilidad, porAutorYTitulo).ordenado.map((l) => `${l.autor} - ${l.titulo}`));
+console.log("Insertion:", insertionSort(inventarioEstabilidad, porAutorYTitulo).ordenado.map((l) => `${l.autor} - ${l.titulo}`));
+
+console.log("\n--- Experimento en 2 pasos (1. porTitulo, 2. porAutor) ---");
+for (const [nombre, fn] of [
+  ["Bubble Sort", bubbleSort],
+  ["Selection Sort", selectionSort],
+  ["Insertion Sort", insertionSort],
+]) {
+  const paso1 = fn(inventarioEstabilidad, porTitulo).ordenado;
+  const paso2 = fn(paso1, porAutor).ordenado;
+  console.log(nombre, "->", paso2.map((l) => `${l.autor} - ${l.titulo}`));
+}
+
+console.log("\n--- Muestra ordenada de más reciente a más antiguo con invertir(porAnio) ---");
+console.log(insertionSort(muestraLibros, invertir(porAnio)).ordenado.map((l) => `${l.anio} - ${l.titulo}`));
+
+console.log("\n--- Muestra ordenada por préstamos descendentes (porPrestamosDesc) ---");
+console.log(insertionSort(muestraLibros, porPrestamosDesc).ordenado.map((l) => `${l.prestamos} - ${l.titulo}`));

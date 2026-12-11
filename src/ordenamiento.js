@@ -89,10 +89,38 @@ function insertionSort(arreglo, comparar = porAnio) {
     intercambios,
   };
 }
+const opcionesTexto = { sensitivity: "base" };
+
+function porAutor(a, b) {
+  return a.autor.localeCompare(b.autor, "es", opcionesTexto);
+}
+
+function porTitulo(a, b) {
+  return a.titulo.localeCompare(b.titulo, "es", opcionesTexto);
+}
+
+function porAutorYTitulo(a, b) {
+  return porAutor(a, b) || porTitulo(a, b);
+}
+
+function porPrestamosDesc(a, b) {
+  return b.prestamos - a.prestamos;
+}
+
+function invertir(comparar) {
+  return function (a, b) {
+    return comparar(b, a);
+  };
+}
 
 module.exports = {
   porAnio,
+  porAutor,
+  porTitulo,
+  porAutorYTitulo,
+  porPrestamosDesc,
+  invertir,
   bubbleSort,
   selectionSort,
-  insertionSort
+  insertionSort,
 };
