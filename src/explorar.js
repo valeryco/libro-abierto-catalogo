@@ -103,3 +103,30 @@ for (const n of [1000, 10000, 1000000]) {
     pasosMaximosEstimados: log2Max,
   });
 }
+
+// Prueba MiniReto 5: Bubble Sort con 1.000 libros (sin vs con salida temprana)
+const { porAnio, bubbleSort } = require("./ordenamiento");
+
+const base1000 = generarCatalogo(1000);
+const ordenado1000 = [...base1000].sort(porAnio);
+const invertido1000 = [...ordenado1000].reverse();
+
+const estadosBubble = [
+  { estado: "Aleatorio", datos: base1000 },
+  { estado: "Ya ordenado", datos: ordenado1000 },
+  { estado: "Invertido", datos: invertido1000 },
+];
+
+const tablaBubble = [];
+for (const { estado, datos } of estadosBubble) {
+  const sinSalida = bubbleSort(datos, porAnio, { salidaTemprana: false });
+  const conSalida = bubbleSort(datos, porAnio, { salidaTemprana: true });
+  tablaBubble.push({
+    estado,
+    sinSalidaTemprana: `${sinSalida.comparaciones} comp / ${sinSalida.intercambios} interc`,
+    conSalidaTemprana: `${conSalida.comparaciones} comp / ${conSalida.intercambios} interc`,
+  });
+}
+
+console.log("\n=== Bubble Sort (1.000 libros) ===");
+console.table(tablaBubble);

@@ -32,8 +32,7 @@ libro-abierto-catalogo/
 
 - Módulo integrador `src/catalogo.js` que genera `10.000` libros (con soporte opcional de copias repetidas de ISBN), ordena una copia por ISBN y expone consultas por título, autor, palabra, ISBN y conteo de copias (`primeraPosicionIsbn`).
 
-### Cómo ejecutar
+## Avance — MiniReto 5 (Bubble Sort)
 
-```bash
-node src/explorar.js
-node src/catalogo.js
+- Implementación de `porAnio` y `bubbleSort` en `src/ordenamiento.js` sobre copia del arreglo (`[...arreglo]`), con contadores de comparaciones e intercambios y optimización de salida temprana.
+- Traza de las dos primeras pasadas sobre la muestra y mediciones con `1.000` libros en estados aleatorio, ordenado e invertido.

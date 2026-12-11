@@ -143,3 +143,45 @@ Arreglo `muestraOrdenada` (índices `0` a `7`):
 | Palabra en título (`palabra`) | No | Búsqueda lineal con verificación de subcadena | $O(n)$ | Requiere inspeccionar el texto del título de cada libro. |
 | ISBN (`isbn`) | Sí (copia ordenada por ISBN) | Búsqueda binaria iterativa | $O(\log_2 n)$ | Reduce el rango a la mitad en cada paso sobre una clave ordenada única. |
 | ISBN con copias (`isbn-copias`) | Sí (copia ordenada por ISBN) | Búsqueda binaria de primera ocurrencia + recorrido derecho | $O(\log_2 n + k)$ | Ubica el inicio del bloque de copias en tiempo logarítmico y cuenta las `k` copias contiguas. |
+
+## MiniReto 5: Ordenar a mano — Bubble Sort
+
+### 1. Traza de las dos primeras pasadas sobre los años de la muestra
+
+Arreglo inicial de años: `[1967, 1924, 2006, 2004, 1999, 2007, 1988, 2002]`
+- **Después de pasada 1:** `[1924, 1967, 2004, 1999, 2006, 1988, 2002, 2007]`
+- **Después de pasada 2:** `[1924, 1967, 1999, 2004, 1988, 2002, 2006, 2007]`
+
+### 2. Mediciones con `1.000` libros (sin salida temprana vs. con salida temprana)
+
+| Estado inicial (`n = 1.000`) | Sin salida temprana (comp. / interc.) | Con salida temprana (comp. / interc.) |
+| :--- | :--- | :--- |
+| Aleatorio | `[dato]` / `[dato]` | `[dato]` / `[dato]` |
+| Ya ordenado | `[dato]` / `[dato]` | `999` / `0` |
+| Invertido | `[dato]` / `[dato]` | `[dato]` / `[dato]` |
+
+### 3. Relación con mejor caso y peor caso $O(n^2)$
+
+- **Mejor caso con salida temprana (arreglo ya ordenado):** hace $n - 1$ comparaciones (`999` para `n = 1.000`) y `0` intercambios en una sola pasada ($O(n)$).
+- **Peor caso $O(n^2)$ (arreglo invertido):** en cada pasada se realizan comparaciones e intercambios sobre casi todo el arreglo, escalando de forma cuadrática conforme crece $n$.
+
+## MiniReto 5: Ordenar a mano — Bubble Sort
+
+### 1. Traza de las dos primeras pasadas sobre los años de la muestra
+
+Arreglo inicial de años: `[1967, 1924, 2006, 2004, 1999, 2007, 1988, 2002]`
+- **Después de pasada 1:** `[1924, 1967, 2004, 1999, 2006, 1988, 2002, 2007]`
+- **Después de pasada 2:** `[1924, 1967, 1999, 2004, 1988, 2002, 2006, 2007]`
+
+### 2. Mediciones con `1.000` libros (sin salida temprana vs. con salida temprana)
+
+| Estado inicial (`n = 1.000`) | Sin salida temprana (comp. / interc.) | Con salida temprana (comp. / interc.) |
+| :--- | :--- | :--- |
+| Aleatorio | `[dato]` / `[dato]` | `[dato]` / `[dato]` |
+| Ya ordenado | `[dato]` / `[dato]` | `999` / `0` |
+| Invertido | `[dato]` / `[dato]` | `[dato]` / `[dato]` |
+
+### 3. Mejor caso con salida temprana vs. peor caso $O(n^2)$
+
+- **Mejor caso (ya ordenado con salida temprana):** en la primera pasada no ocurre ningún intercambio, el algoritmo se detiene y realiza $n - 1$ comparaciones (`999` para `n = 1.000`) y `0` intercambios, comportándose de forma lineal $O(n)$.
+- **Peor caso $O(n^2)$ (arreglo invertido):** en cada pasada se realizan comparaciones e intercambios sobre casi todo el arreglo; el total de comparaciones es $\frac{n(n - 1)}{2}$ (`499.500` para `n = 1.000`), creciendo cuadráticamente al aumentar `n`.
