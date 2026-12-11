@@ -26,3 +26,8 @@
 - **Por título:** puede devolver uno o varios libros (o `null` si no existe); en esta primera versión `buscarPorTitulo` retorna el primer libro coincidente con el título exacto normalizado.
 - **Por autor:** devuelve **varios** libros (todos los títulos asociados al autor buscado, o un arreglo vacío si no hay coincidencias).
 - **Por ISBN:** identifica un ejemplar o edición específica; devuelve **uno** en catálogos sin duplicados, aunque en el MiniReto 4 se contemplan copias repetidas en distintas sedes.
+
+## Avance — MiniReto 2 (Búsqueda lineal)
+
+- Implementación de `buscarPorTitulo`, `buscarPorAutor` y `buscarPorPalabra` en `src/busqueda.js` usando ciclos `for` y normalización de texto (sin usar `.find()`, `.filter()`, `.indexOf()` ni `.includes()` sobre arreglos).
+- Pruebas de comparaciones y traza de `"Delirio"` integradas en `src/explorar.js`.

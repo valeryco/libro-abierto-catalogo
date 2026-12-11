@@ -16,3 +16,8 @@ libro-abierto-catalogo/
 - Modelado de referencia de 8 libros en `src/muestra.js` con `isbn` almacenado como `string`.
 - Generador de catálogos (`generarCatalogo(n)`) en `src/generador.js` con control de unicidad mediante `Set` y códigos ISBN-13.
 - Script de exploración en `src/explorar.js` verificado con `10000` libros (`anioMasAntiguo: 1900`, `anioMasReciente: 2026`, `totalPrestamos: 2486683`).
+
+## Avance — MiniReto 2 (Búsqueda lineal)
+
+- Implementación de `buscarPorTitulo`, `buscarPorAutor` y `buscarPorPalabra` en `src/busqueda.js` usando ciclos `for` y normalización de texto (sin usar `.find()`, `.filter()`, `.indexOf()` ni `.includes()` sobre arreglos).
+- Pruebas de comparaciones y traza de `"Delirio"` integradas en `src/explorar.js`.
