@@ -63,6 +63,11 @@ libro-abierto-catalogo/
 - Implementación de `quickSort` (partición de Lomuto en el lugar) y `quickSortAleatorio` en `src/ordenamiento.js`.
 - Demostración del peor caso $O(n^2)$ con pivote fijo en datos ordenados frente a pivote aleatorio y tabla comparativa con Merge Sort en `bitacora.md`.
 
+## Avance — MiniReto 11 (Top-K de préstamos y autocompletar)
+
+- Implementación de `topPrestados` (basado en `mergeSort`) y `topPrestadosSeleccion` ($O(k \cdot n)$) en `src/ordenamiento.js`, comparando `k = 10` y `k = 5.000` sobre `10.000` libros.
+- Implementación de `primeraPosicionPrefijo` y `autocompletar` ($O(\log n + k)$) en `src/busqueda.js` sobre el catálogo ordenado por título.
+
 ### Cómo ejecutar el laboratorio (v0.2)
 
 ```bash

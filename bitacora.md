@@ -302,3 +302,18 @@ Arreglo inicial de años: `[1967, 1924, 2006, 2004, 1999, 2007, 1988, 2002]`
 | Peor caso | $O(n \log n)$ | $O(n^2)$ | $O(n^2)$ (muy improbable) |
 | Memoria adicional | $O(n)$ | $O(\log n)$ a $O(n)$ (pila) | $O(\log n)$ promedio (pila) |
 | Estabilidad | Sí (estable) | No (inestable) | No (inestable) |
+
+## MiniReto 11: Los más prestados y el autocompletar
+
+### 1. Top-K: `topPrestados` ($O(n \log n)$) vs. `topPrestadosSeleccion` ($O(k \cdot n)$)
+
+- En `10.000` libros, para `k = 10`, `topPrestadosSeleccion` realiza solo `10` pasadas parciales (orden $O(k \cdot n)$ con $k$ muy pequeño), mientras que para `k = 5.000` requiere miles de pasadas y millones de comparaciones, donde `topPrestados` con `mergeSort` ($O(n \log n)$) resulta más conveniente y predecible.
+
+### 2. Autocompletar con búsqueda binaria y casos borde
+
+- **Complejidad $O(\log n + k)$:** `primeraPosicionPrefijo` localiza el primer candidato en el arreglo ordenado por título en $O(\log n)$ y el recorrido posterior lee como máximo `k` (`max`) coincidencias contiguas en $O(k)$ sin escanear todo el catálogo.
+- **Casos borde documentados:**
+  - **Prefijo frecuente (ej. `"la "` o `"caminos"`):** retorna hasta `max` títulos coincidentes ordenados alfabéticamente.
+  - **Prefijo con un solo resultado:** encuentra el índice inicial y corta al ver que el siguiente título ya no empieza con el prefijo.
+  - **Prefijo sin resultados:** devuelve `[]` de forma inmediata sin recorrer el resto.
+  - **Cadena vacía (`""`):** se valida como entrada vacía y retorna `[]` para evitar sugerir todo el catálogo sin criterio.

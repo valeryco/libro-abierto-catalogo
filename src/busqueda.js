@@ -141,6 +141,57 @@ function primeraPosicionIsbn(librosOrdenados, isbn) {
     comparaciones,
   };
 }
+function normalizarSinTildes(texto) {
+  return String(texto)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLowerCase();
+}
+
+function primeraPosicionPrefijo(titulosOrdenados, prefijo) {
+  const objetivo = normalizarSinTildes(prefijo);
+  if (objetivo.length === 0) return 0;
+
+  let inicio = 0;
+  let fin = titulosOrdenados.length - 1;
+  let indice = titulosOrdenados.length;
+
+  while (inicio <= fin) {
+    const medio = Math.floor((inicio + fin) / 2);
+    const tituloActual = normalizarSinTildes(titulosOrdenados[medio].titulo);
+
+    if (tituloActual.localeCompare(objetivo, "es", { sensitivity: "base" }) >= 0) {
+      indice = medio;
+      fin = medio - 1;
+    } else {
+      inicio = medio + 1;
+    }
+  }
+
+  return indice;
+}
+
+function autocompletar(librosOrdenadosPorTitulo, prefijo, max = 10) {
+  const objetivo = normalizarSinTildes(prefijo);
+  if (!objetivo || max <= 0 || librosOrdenadosPorTitulo.length === 0) {
+    return [];
+  }
+
+  const inicioIdx = primeraPosicionPrefijo(librosOrdenadosPorTitulo, objetivo);
+  const sugerencias = [];
+
+  for (let i = inicioIdx; i < librosOrdenadosPorTitulo.length && sugerencias.length < max; i++) {
+    const tituloNorm = normalizarSinTildes(librosOrdenadosPorTitulo[i].titulo);
+    if (tituloNorm.startsWith(objetivo)) {
+      sugerencias.push(librosOrdenadosPorTitulo[i]);
+    } else {
+      break;
+    }
+  }
+
+  return sugerencias;
+}
 
 module.exports = {
   buscarPorTitulo,
@@ -149,5 +200,8 @@ module.exports = {
   ordenarPorIsbn,
   buscarPorIsbn,
   buscarPorIsbnRecursivo,
-  primeraPosicionIsbn
+  primeraPosicionIsbn,
+  normalizarSinTildes,
+  primeraPosicionPrefijo,
+  autocompletar,
 };
