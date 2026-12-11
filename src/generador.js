@@ -59,4 +59,20 @@ function generarCatalogo(n, opciones = {}) {
   return catalogo;
 }
 
-module.exports = { generarCatalogo };
+function casiOrdenado(n, cambios = 10) {
+  const catalogo = generarCatalogo(n).sort((a, b) => a.anio - b.anio);
+  const inicioFinal = Math.max(0, n - Math.max(cambios * 2, 2));
+
+  for (let i = 0; i < cambios; i++) {
+    const idxA = aleatorioEntero(inicioFinal, n - 1);
+    const idxB = aleatorioEntero(0, n - 1);
+    [catalogo[idxA], catalogo[idxB]] = [catalogo[idxB], catalogo[idxA]];
+  }
+
+  return catalogo;
+}
+
+module.exports = {
+    generarCatalogo,
+    casiOrdenado,
+};

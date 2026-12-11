@@ -130,3 +130,36 @@ for (const { estado, datos } of estadosBubble) {
 
 console.log("\n=== Bubble Sort (1.000 libros) ===");
 console.table(tablaBubble);
+
+// Prueba MiniReto 6: Bubble, Selection e Insertion Sort con 2.000 libros
+const { casiOrdenado } = require("./generador");
+const { selectionSort, insertionSort } = require("./ordenamiento");
+
+const aleatorio2000 = generarCatalogo(2000);
+const ordenado2000 = [...aleatorio2000].sort(porAnio);
+const invertido2000 = [...ordenado2000].reverse();
+const casiOrdenado2000 = casiOrdenado(2000, 10);
+
+const estados2000 = [
+  { estado: "Aleatorio", datos: aleatorio2000 },
+  { estado: "Ordenado", datos: ordenado2000 },
+  { estado: "Invertido", datos: invertido2000 },
+  { estado: "Casi ordenado", datos: casiOrdenado2000 },
+];
+
+const tabla2000 = [];
+for (const { estado, datos } of estados2000) {
+  const b = bubbleSort(datos, porAnio);
+  const s = selectionSort(datos, porAnio);
+  const ins = insertionSort(datos, porAnio);
+
+  tabla2000.push({
+    estado,
+    bubble: `${b.comparaciones} comp / ${b.intercambios} interc`,
+    selection: `${s.comparaciones} comp / ${s.intercambios} interc`,
+    insertion: `${ins.comparaciones} comp / ${ins.intercambios} interc`,
+  });
+}
+
+console.log("\n=== Comparativa 3 algoritmos (2.000 libros) ===");
+console.table(tabla2000);

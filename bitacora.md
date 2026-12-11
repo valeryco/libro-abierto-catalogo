@@ -185,3 +185,37 @@ Arreglo inicial de años: `[1967, 1924, 2006, 2004, 1999, 2007, 1988, 2002]`
 
 - **Mejor caso (ya ordenado con salida temprana):** en la primera pasada no ocurre ningún intercambio, el algoritmo se detiene y realiza $n - 1$ comparaciones (`999` para `n = 1.000`) y `0` intercambios, comportándose de forma lineal $O(n)$.
 - **Peor caso $O(n^2)$ (arreglo invertido):** en cada pasada se realizan comparaciones e intercambios sobre casi todo el arreglo; el total de comparaciones es $\frac{n(n - 1)}{2}$ (`499.500` para `n = 1.000`), creciendo cuadráticamente al aumentar `n`.
+
+## MiniReto 6: Selección e inserción
+
+### 1. Trazas sobre `[2006, 1967, 2004, 1924, 1999]`
+
+#### Selection Sort
+- **Inicial:** `[2006, 1967, 2004, 1924, 1999]`
+- **Vuelta 1 (`i = 0`, mínimo `1924`):** `[1924, 1967, 2004, 2006, 1999]`
+- **Vuelta 2 (`i = 1`, mínimo `1967`):** `[1924, 1967, 2004, 2006, 1999]`
+- **Vuelta 3 (`i = 2`, mínimo `1999`):** `[1924, 1967, 1999, 2006, 2004]`
+- **Vuelta 4 (`i = 3`, mínimo `2004`):** `[1924, 1967, 1999, 2004, 2006]`
+
+#### Insertion Sort
+- **Inicial:** `[2006, 1967, 2004, 1924, 1999]`
+- **Paso 1 (`i = 1`, inserta `1967`):** `[1967, 2006, 2004, 1924, 1999]`
+- **Paso 2 (`i = 2`, inserta `2004`):** `[1967, 2004, 2006, 1924, 1999]`
+- **Paso 3 (`i = 3`, inserta `1924`):** `[1924, 1967, 2004, 2006, 1999]`
+- **Paso 4 (`i = 4`, inserta `1999`):** `[1924, 1967, 1999, 2004, 2006]`
+
+### 2. Mediciones con `2.000` libros en cuatro estados
+
+| Estado (`n = 2.000`) | Bubble Sort (comp. / interc.) | Selection Sort (comp. / interc.) | Insertion Sort (comp. / interc.) |
+| :--- | :--- | :--- | :--- |
+| Aleatorio | `[dato]` / `[dato]` | `1999000` / `[dato]` | `[dato]` / `[dato]` |
+| Ordenado | `1999` / `0` | `1999000` / `0` | `1999` / `0` |
+| Invertido | `1999000` / `1999000` | `1999000` / `1000` | `1999000` / `1999000` |
+| Casi ordenado | `[dato]` / `[dato]` | `1999000` / `[dato]` | `[dato]` / `[dato]` |
+
+### 3. Análisis comparativo
+
+- **¿Cuál hace menos intercambios?** **Selection Sort**, porque realiza como máximo un intercambio por cada posición externa (a lo sumo $n - 1 = 1999$ intercambios, e incluso menos si el mínimo ya está en su sitio).
+- **¿Cuál aprovecha mejor los datos casi ordenados?** **Insertion Sort**, porque solo desplaza hacia la izquierda los elementos desordenados y corta el ciclo interno apenas encuentra uno menor o igual.
+- **¿Cuál hace siempre la misma cantidad de comparaciones sin importar los datos?** **Selection Sort**, porque siempre recorre todo el subarreglo restante para garantizar que encontró el mínimo ($\frac{n(n - 1)}{2} = 1.999.000$ comparaciones para `n = 2.000`).
+- **¿Por qué los tres son $O(n^2)$ en el peor caso aunque sus mediciones difieran?** Porque cuando los datos están en orden inverso, los tres ejecutan dos ciclos anidados proporcionales a $n$, realizando del orden de $\frac{n(n - 1)}{2}$ operaciones; las diferencias constantes (como menos intercambios en Selection o menos desplazamientos en datos favorables para Insertion) no cambian el orden de crecimiento cuadrático en el peor escenario.

@@ -36,3 +36,9 @@ libro-abierto-catalogo/
 
 - Implementación de `porAnio` y `bubbleSort` en `src/ordenamiento.js` sobre copia del arreglo (`[...arreglo]`), con contadores de comparaciones e intercambios y optimización de salida temprana.
 - Traza de las dos primeras pasadas sobre la muestra y mediciones con `1.000` libros en estados aleatorio, ordenado e invertido.
+
+## Avance — MiniReto 6 (Selection Sort e Insertion Sort)
+
+- Implementación de `selectionSort` e `insertionSort` en `src/ordenamiento.js` con conteo de comparaciones e intercambios.
+- Incorporación de `casiOrdenado(n, cambios)` en `src/generador.js` para simular catálogos ordenados con novedades recién agregadas.
+- Trazas y comparativa experimental con `2.000` libros en cuatro estados (aleatorio, ordenado, invertido y casi ordenado).
