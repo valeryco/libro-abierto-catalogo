@@ -279,3 +279,26 @@ Arreglo inicial de años: `[1967, 1924, 2006, 2004, 1999, 2007, 1988, 2002]`
 
 - Para `1.000`, `10.000` y `100.000` libros, el conteo de comparaciones de `mergeSort` se mantiene por debajo de $n \cdot \log_2(n)$, con crecimiento $O(n \log n)$ y memoria adicional $O(n)$.
 - **Estabilidad:** al repetir el experimento de dos pasos del MiniReto 7 (primero `porTitulo`, luego `porAutor`) con `mergeSort`, se conserva el orden de los títulos dentro de cada autor porque `mezclar` usa `<= 0` y prioriza el subarreglo izquierdo ante empates.
+
+## MiniReto 10: Quick Sort y el pivote
+
+### 1. Traza de la primera partición sobre `[2006, 1967, 2004, 1924, 1999, 2007, 1988, 2002]`
+
+- **Pivote inicial (último elemento):** `2002`.
+- Al recorrer de `0` a `6` comparando cada elemento con `2002` y mover los menores o iguales a la zona izquierda, los valores `<= 2002` (`1967, 1924, 1999, 1988`) quedan a la izquierda del pivote, `2002` queda colocado en su posición definitiva y los mayores (`2006, 2004, 2007`) quedan a la derecha.
+
+### 2. Efecto del pivote en `10.000` libros ordenados y estabilidad
+
+- **Pivote fijo (último elemento) en datos ya ordenados:** como el arreglo ya está ordenado, el último elemento es el máximo de cada subrango; cada partición deja un lado vacío y el otro con `k - 1` elementos, generando $\frac{n(n-1)}{2} = 49.995.000$ comparaciones ($O(n^2)$) y profundidad recursiva alta.
+- **Pivote aleatorio:** al elegir el pivote al azar en cada subrango, evita particiones sistemáticamente desbalanceadas en datos ordenados y recupera el comportamiento promedio $O(n \log_2 n)$.
+- **Estabilidad:** Quick Sort con partición en el lugar **no es estable**; al intercambiar elementos a distancia (`arr[i]` con `arr[j]` o con el pivote), puede cambiar el orden relativo entre registros con igual clave (como se observa en el experimento de autor y título).
+
+### 3. Comparación: Merge Sort vs. Quick Sort
+
+| Aspecto | Merge Sort | Quick Sort (pivote fijo) | Quick Sort (pivote aleatorio) |
+| :--- | :--- | :--- | :--- |
+| Mejor caso | $O(n \log n)$ | $O(n \log n)$ | $O(n \log n)$ |
+| Caso promedio | $O(n \log n)$ | $O(n \log n)$ | $O(n \log n)$ |
+| Peor caso | $O(n \log n)$ | $O(n^2)$ | $O(n^2)$ (muy improbable) |
+| Memoria adicional | $O(n)$ | $O(\log n)$ a $O(n)$ (pila) | $O(\log n)$ promedio (pila) |
+| Estabilidad | Sí (estable) | No (inestable) | No (inestable) |

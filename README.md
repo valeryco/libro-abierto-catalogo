@@ -58,6 +58,11 @@ libro-abierto-catalogo/
 - Implementación recursiva de `mezclar` y `mergeSort` en `src/ordenamiento.js` sobre copia del arreglo, sin mutar la entrada y conservando estabilidad (`<= 0`).
 - Verificación de complejidad $O(n \log n)$ frente a $n \cdot \log_2(n)$ hasta `100.000` libros y trazas documentadas en `bitacora.md`.
 
+## Avance — MiniReto 10 (Quick Sort y pivote)
+
+- Implementación de `quickSort` (partición de Lomuto en el lugar) y `quickSortAleatorio` en `src/ordenamiento.js`.
+- Demostración del peor caso $O(n^2)$ con pivote fijo en datos ordenados frente a pivote aleatorio y tabla comparativa con Merge Sort en `bitacora.md`.
+
 ### Cómo ejecutar el laboratorio (v0.2)
 
 ```bash
