@@ -48,3 +48,58 @@ console.log(buscarPorAutor(muestraLibros, "Laura Restrepo"));
 
 console.log("\nEjemplo buscarPorPalabra ('años') en muestra:");
 console.log(buscarPorPalabra(muestraLibros, "años"));
+
+// Pruebas del MiniReto 3: búsqueda binaria y comparación con lineal
+const { ordenarPorIsbn, buscarPorIsbn, buscarPorIsbnRecursivo } = require("./busqueda");
+
+const muestraOrdenada = ordenarPorIsbn(muestraLibros);
+const isbnExistente = muestraOrdenada[1].isbn; // Un ISBN presente en la muestra ordenada
+const isbnInexistente = "9789999999999";
+
+console.log("\n--- Muestra ordenada por ISBN ---");
+console.log(muestraOrdenada.map((l, idx) => ({ idx, isbn: l.isbn, titulo: l.titulo })));
+
+console.log("\nIterativa vs Recursiva (ISBN existente):", {
+  iterativa: buscarPorIsbn(muestraOrdenada, isbnExistente),
+  recursiva: buscarPorIsbnRecursivo(muestraOrdenada, isbnExistente),
+});
+
+console.log("Iterativa vs Recursiva (ISBN inexistente):", {
+  iterativa: buscarPorIsbn(muestraOrdenada, isbnInexistente),
+  recursiva: buscarPorIsbnRecursivo(muestraOrdenada, isbnInexistente),
+});
+
+// Demostración de fallo en catálogo SIN ordenar
+const isbnEnMuestraDesordenada = muestraLibros[muestraLibros.length - 1].isbn;
+console.log("Binaria en muestra SIN ordenar (debería fallar/dar null):", {
+  isbnBuscado: isbnEnMuestraDesordenada,
+  resultado: buscarPorIsbn(muestraLibros, isbnEnMuestraDesordenada),
+});
+
+// Comparación lineal vs binaria para 1.000, 10.000 y 1.000.000
+const catalogoMillon = generarCatalogo(1000000);
+const catalogoMillonOrdenado = ordenarPorIsbn(catalogoMillon);
+
+for (const n of [1000, 10000, 1000000]) {
+  const subDesordenado = catalogoMillon.slice(0, n);
+  const subOrdenado = ordenarPorIsbn(subDesordenado);
+  const objetivo = subOrdenado[subOrdenado.length - 1].isbn; // Último elemento en arreglo ordenado
+
+  // Contar comparaciones lineales sobre subDesordenado buscando el mismo ISBN
+  let compLineal = 0;
+  for (let i = 0; i < subDesordenado.length; i++) {
+    compLineal++;
+    if (subDesordenado[i].isbn === objetivo) break;
+  }
+
+  const resBinaria = buscarPorIsbn(subOrdenado, objetivo);
+  const log2Max = Math.floor(Math.log2(n)) + 1;
+
+  console.log(`\nTamaño n = ${n}:`);
+  console.log({
+    comparacionesLineal: compLineal,
+    comparacionesBinaria: resBinaria.comparaciones,
+    cotaTeoricaLog2: Number(Math.log2(n).toFixed(2)),
+    pasosMaximosEstimados: log2Max,
+  });
+}

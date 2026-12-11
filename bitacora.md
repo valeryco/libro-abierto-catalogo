@@ -32,7 +32,7 @@
 ### 1. Por qué `buscarPorAutor` recorre el catálogo completo
 
 - Un mismo autor puede tener varios libros registrados en distintas posiciones del arreglo.
-- Si nos detuviéramos en la primera coincidencia, perderíamos el resto de obras del autor. Por eso `buscarPorAutor` evalúa todos los elementos (`n` comparaciones).
+- Si nos detuviéramos en la primera coincidencia, perderíamos el resto de obras del autor. Por eso `buscarPorAutor` evalúa todos los elementos (`8` comparaciones en la muestra de 8 libros; `n` en general).
 
 ### 2. Cuándo la búsqueda lineal es la única opción posible
 
@@ -50,12 +50,75 @@
 
 ### 4. Comparaciones de `buscarPorTitulo` (mejor, medio, peor caso y Big O)
 
-| Tamaño (`n`) | Primero — Mejor caso $O(1)$ | Medio — Caso intermedio | Último — Peor caso $O(n)$ | No existe — Peor caso $O(n)$ |
+| Tamaño (`n`) | Primero — Mejor caso $O(1)$ | Medio — Caso intermedio | Último (con retorno temprano si hay título repetido antes) | No existe — Peor caso $O(n)$ |
 | :--- | :--- | :--- | :--- | :--- |
-| `100` | `1` | `51` | `31` | `100` |
-| `1.000` | `1` | `114` | `94` | `1000` |
-| `10.000` | `1` | `55` | `39` | `10000` |
+| `100` | `1` | `51` | `100` | `100` |
+| `1.000` | `1` | `11` | `30` | `1.000` |
+| `10.000` | `1` | `120` | `4` | `10.000` |
 
 - **Mejor caso $O(1)$:** el libro está en el índice `0`; toma **1 comparación** sin importar el tamaño del catálogo.
-- **Caso promedio:** cuando el libro existe y su posición es uniforme, suele requerir alrededor de $n / 2$ comparaciones (crece linealmente, $O(n)$).
-- **Peor caso $O(n)$:** el libro está al final o no existe, por lo que se revisan los `n` elementos.
+- **Caso promedio:** cuando el libro existe y su posición es uniforme, tiende a crecer de forma lineal con $n$; al haber títulos generados por combinación de listas limitadas, un título puede aparecer antes del índice consultado y activar el retorno temprano.
+- **Peor caso $O(n)$:** cuando el libro no existe (o su única ocurrencia está al final), se revisan los `n` elementos (`100`, `1.000` y `10.000`).
+
+---
+
+## MiniReto 3: Buscar en orden — búsqueda binaria
+
+### 1. Traza sobre la muestra de 8 libros ordenada por ISBN
+
+Arreglo `muestraOrdenada` (índices `0` a `7`):
+- `0`: `9789584264879` — *Rosario Tijeras*
+- `1`: `9789584270344` — *El olvido que seremos*
+- `2`: `9789584276049` — *La casa de las dos palmas*
+- `3`: `9789584295125` — *Cien años de soledad*
+- `4`: `9789587047462` — *Delirio*
+- `5`: `9789587434477` — *Satanás*
+- `6`: `9789588886121` — *La vorágine*
+- `7`: `9789588948485` — *Los ejércitos*
+
+#### Caso A: ISBN existente (`9789584270344` — *"El olvido que seremos"*)
+
+| Paso | `inicio` | `fin` | `medio` | ISBN en `medio` | Comparación con `9789584270344` | Siguiente acción |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | `0` | `7` | `3` | `9789584295125` | `actual > objetivo` (`9789584295125` va después) | `fin = medio - 1` (`fin = 2`) |
+| 2 | `0` | `2` | `1` | `9789584270344` | `actual === objetivo` | Encontrado en índice `1` (2 comparaciones; igual en iterativa y recursiva) |
+
+#### Caso B: ISBN inexistente (`9789999999999`)
+
+| Paso | `inicio` | `fin` | `medio` | ISBN en `medio` | Comparación con `9789999999999` | Siguiente acción |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | `0` | `7` | `3` | `9789584295125` | `actual < objetivo` | `inicio = medio + 1` (`inicio = 4`) |
+| 2 | `4` | `7` | `5` | `9789587434477` | `actual < objetivo` | `inicio = medio + 1` (`inicio = 6`) |
+| 3 | `6` | `7` | `6` | `9789588886121` | `actual < objetivo` | `inicio = medio + 1` (`inicio = 7`) |
+| 4 | `7` | `7` | `7` | `9789588948485` | `actual < objetivo` | `inicio = medio + 1` (`inicio = 8`) → `inicio > fin`, retorna `null` (4 comparaciones) |
+
+### 2. Comparación búsqueda lineal vs. búsqueda binaria
+
+| Tamaño (`n`) | Comparaciones lineal (prueba) | Comparaciones binaria (prueba) | $\log_2(n)$ teórico | Máximo pasos binaria |
+| :--- | :--- | :--- | :--- | :--- |
+| `1.000` | `65` | `10` | `9.97` | `10` |
+| `10.000` | `65` | `14` | `13.29` | `14` |
+| `1.000.000` | `790479` | `20` | `19.93` | `20` |
+
+- Con `1.000.000` de libros, la búsqueda binaria realizó **20 comparaciones** (nunca supera 20), frente a `790479` en la prueba lineal (y hasta `1.000.000` en el peor caso teórico).
+
+### 3. Por qué la búsqueda binaria falla en un catálogo sin ordenar
+
+- En la muestra sin ordenar, al buscar el ISBN `9789587434477` (que sí existe), la búsqueda binaria devolvió `{ libro: null, comparaciones: 3 }` porque el arreglo no estaba ordenado por ISBN y el algoritmo descartó la mitad donde estaba el registro.
+
+## MiniReto 4: Libro Abierto v0.1 — el buscador
+
+### 1. Copias repetidas de ISBN y `primeraPosicionIsbn`
+
+- Al insertar copias con el mismo ISBN y ordenar por ISBN, quedan contiguas.
+- `primeraPosicionIsbn` ajusta `fin = medio - 1` al encontrar una coincidencia para localizar la primera ocurrencia, y luego avanza hacia la derecha para contar todas las copias disponibles en las sedes.
+
+### 2. Tabla de decisión de algoritmos
+
+| Tipo de consulta | ¿Datos ordenados por ese campo? | Algoritmo elegido | Complejidad temporal | Justificación |
+| :--- | :--- | :--- | :--- | :--- |
+| Título exacto (`titulo`) | No | Búsqueda lineal con retorno temprano | $O(n)$ peor caso / $O(1)$ mejor caso | El catálogo no está ordenado por título; corta al hallar la primera coincidencia. |
+| Autor (`autor`) | No | Búsqueda lineal exhaustiva | $O(n)$ | Un autor puede tener múltiples libros; debe revisar todo el catálogo. |
+| Palabra en título (`palabra`) | No | Búsqueda lineal con verificación de subcadena | $O(n)$ | Requiere inspeccionar el texto del título de cada libro. |
+| ISBN (`isbn`) | Sí (copia ordenada por ISBN) | Búsqueda binaria iterativa | $O(\log_2 n)$ | Reduce el rango a la mitad en cada paso sobre una clave ordenada única. |
+| ISBN con copias (`isbn-copias`) | Sí (copia ordenada por ISBN) | Búsqueda binaria de primera ocurrencia + recorrido derecho | $O(\log_2 n + k)$ | Ubica el inicio del bloque de copias en tiempo logarítmico y cuenta las `k` copias contiguas. |

@@ -23,7 +23,8 @@ function generarIsbn13() {
   return `${base12}${digitoControl}`;
 }
 
-function generarCatalogo(n) {
+function generarCatalogo(n, opciones = {}) {
+  const { copiasRepetidas = 0 } = opciones;
   const catalogo = [];
   const isbnsVistos = new Set();
 
@@ -40,6 +41,19 @@ function generarCatalogo(n) {
     const prestamos = aleatorioEntero(0, 500);
 
     catalogo.push({ isbn, titulo, autor, anio, prestamos });
+  }
+
+  if (copiasRepetidas > 0 && catalogo.length > 0) {
+    const base = catalogo[0];
+    for (let i = 0; i < copiasRepetidas; i++) {
+      catalogo.push({
+        isbn: base.isbn,
+        titulo: `${base.titulo} (Sede ${i + 2})`,
+        autor: base.autor,
+        anio: base.anio,
+        prestamos: aleatorioEntero(0, 500),
+      });
+    }
   }
 
   return catalogo;
