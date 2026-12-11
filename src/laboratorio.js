@@ -6,6 +6,8 @@ const {
   bubbleSort,
   selectionSort,
   insertionSort,
+  mergeSort,
+  quickSortAleatorio,
 } = require("./ordenamiento");
 
 function estaOrdenado(arreglo, comparar = porAnio) {
@@ -22,12 +24,11 @@ function medirAlgoritmo(fnOrdenar, datos, comparar) {
   const resultado = fnOrdenar(datos, comparar);
   const fin = performance.now();
 
-  const ok = estaOrdenado(resultado.ordenado, comparar);
   return {
-    estadoOrden: ok ? "OK" : "FALLA",
+    ok: estaOrdenado(resultado.ordenado, comparar),
     comparaciones: resultado.comparaciones,
     intercambios: resultado.intercambios,
-    tiempoMs: Number((fin - inicio).toFixed(3)),
+    tiempoMs: Number((fin - inicio).toFixed(2)),
   };
 }
 
@@ -37,64 +38,67 @@ function medirNativeSort(datos, comparar) {
   copia.sort(comparar);
   const fin = performance.now();
 
-  const ok = estaOrdenado(copia, comparar);
   return {
-    estadoOrden: ok ? "OK" : "FALLA",
-    tiempoMs: Number((fin - inicio).toFixed(3)),
+    ok: estaOrdenado(copia, comparar),
+    tiempoMs: Number((fin - inicio).toFixed(2)),
   };
 }
 
-function construirEscenarios(n) {
-  const base = generarCatalogo(n);
-  const ordenado = [...base].sort(porAnio);
-  const invertido = [...ordenado].reverse();
-  const casi = casiOrdenado(n, Math.max(5, Math.floor(n * 0.01)));
-
-  return [
-    { estado: "aleatorio", datos: base },
-    { estado: "ordenado", datos: ordenado },
-    { estado: "invertido", datos: invertido },
-    { estado: "casi_ordenado", datos: casi },
-  ];
-}
-
-function ejecutarLaboratorio() {
-  const tamanios = [500, 1000, 2000, 4000];
+function ejecutarLaboratorioV1() {
+  const tamanios = [1000, 10000, 100000];
   const filas = [];
 
   for (const n of tamanios) {
-    const escenarios = construirEscenarios(n);
+    const base = generarCatalogo(n);
+    const ordenado = mergeSort(base, porAnio).ordenado;
+    const invertido = [...ordenado].reverse();
+    const casi = casiOrdenado(n, Math.max(5, Math.floor(n * 0.01)));
+
+    const escenarios = [
+      { estado: "aleatorio", datos: base },
+      { estado: "ordenado", datos: ordenado },
+      { estado: "invertido", datos: invertido },
+      { estado: "casi_ordenado", datos: casi },
+    ];
+
+    const incluirBasicos = n <= 10000;
 
     for (const { estado, datos } of escenarios) {
-      const b = medirAlgoritmo((d, cmp) => bubbleSort(d, cmp, { salidaTemprana: true }), datos, porAnio);
-      const s = medirAlgoritmo(selectionSort, datos, porAnio);
-      const ins = medirAlgoritmo(insertionSort, datos, porAnio);
+      const m = medirAlgoritmo(mergeSort, datos, porAnio);
+      const q = medirAlgoritmo(quickSortAleatorio, datos, porAnio);
       const nat = medirNativeSort(datos, porAnio);
 
-      const chequeo = [b.estadoOrden, s.estadoOrden, ins.estadoOrden, nat.estadoOrden].includes("FALLA")
-        ? "FALLA"
-        : "OK";
+      let b = null;
+      let s = null;
+      let ins = null;
+
+      if (incluirBasicos) {
+        b = medirAlgoritmo((d, cmp) => bubbleSort(d, cmp, { salidaTemprana: true }), datos, porAnio);
+        s = medirAlgoritmo(selectionSort, datos, porAnio);
+        ins = medirAlgoritmo(insertionSort, datos, porAnio);
+      }
+
+      const checks = [m.ok, q.ok, nat.ok];
+      if (incluirBasicos) checks.push(b.ok, s.ok, ins.ok);
 
       filas.push({
         n,
         estado,
-        check: chequeo,
-        bubbleComp: b.comparaciones,
-        bubbleInterc: b.intercambios,
-        bubbleMs: b.tiempoMs,
-        selectionComp: s.comparaciones,
-        selectionInterc: s.intercambios,
-        selectionMs: s.tiempoMs,
-        insertionComp: ins.comparaciones,
-        insertionInterc: ins.intercambios,
-        insertionMs: ins.tiempoMs,
-        sortMs: nat.tiempoMs,
+        check: checks.every(Boolean) ? "OK" : "FALLA",
+        bubbleMs: incluirBasicos ? b.tiempoMs : "N/A (>10k)",
+        selectionMs: incluirBasicos ? s.tiempoMs : "N/A (>10k)",
+        insertionMs: incluirBasicos ? ins.tiempoMs : "N/A (>10k)",
+        mergeMs: m.tiempoMs,
+        mergeComp: m.comparaciones,
+        quickRandMs: q.tiempoMs,
+        quickRandComp: q.comparaciones,
+        nativeSortMs: nat.tiempoMs,
       });
     }
   }
 
-  console.log("=== Laboratorio de Ordenamiento — Libro Abierto v0.2 ===");
+  console.log("=== Laboratorio Completo Libro Abierto v1.0 (5 algoritmos) ===");
   console.table(filas);
 }
 
-ejecutarLaboratorio();
+ejecutarLaboratorioV1();

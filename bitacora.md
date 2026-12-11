@@ -317,3 +317,20 @@ Arreglo inicial de años: `[1967, 1924, 2006, 2004, 1999, 2007, 1988, 2002]`
   - **Prefijo con un solo resultado:** encuentra el índice inicial y corta al ver que el siguiente título ya no empieza con el prefijo.
   - **Prefijo sin resultados:** devuelve `[]` de forma inmediata sin recorrer el resto.
   - **Cadena vacía (`""`):** se valida como entrada vacía y retorna `[]` para evitar sugerir todo el catálogo sin criterio.
+
+  ## MiniReto 12: Libro Abierto v1.0 — cierre y resumen de la semana
+
+### Resumen de los 12 MiniRetos
+
+1. **MiniReto 1 (Estantería digital):** modelo de libro con ISBN como texto (`string`), generador de catálogos con unicidad por `Set` y script exploratorio.
+2. **MiniReto 2 (Búsqueda lineal):** implementación de búsquedas por título, autor y palabra, análisis de casos y traza de *"Delirio"*.
+3. **MiniReto 3 (Búsqueda binaria):** ordenamiento por ISBN, versiones iterativa y recursiva, trazas y comparación hasta `1.000.000` de registros.
+4. **MiniReto 4 (Libro Abierto v0.1):** buscador integrado, copias repetidas de ISBN, `primeraPosicionIsbn` y tabla de decisión.
+5. **MiniReto 5 (Bubble Sort):** ordenamiento por año, salida temprana, trazas de pasadas y mediciones en tres estados.
+6. **MiniReto 6 (Selección e inserción):** `selectionSort`, `insertionSort`, generador `casiOrdenado` y comparativa en cuatro estados.
+7. **MiniReto 7 (Comparadores y estabilidad):** `porAutorYTitulo`, `invertir`, experimento de dos pasos y traza de inestabilidad.
+8. **MiniReto 8 (Libro Abierto v0.2):** laboratorio de rendimiento con verificación automática, análisis del factor $\approx 4\times$ al duplicar `n` y recomendaciones.
+9. **MiniReto 9 (Merge Sort):** `mezclar` y `mergeSort` recursivo estable, árbol de ejecución y comparación con $n \cdot \log_2(n)$.
+10. **MiniReto 10 (Quick Sort):** partición de Lomuto, demostración del peor caso $O(n^2)$ con pivote fijo en datos ordenados, pivote aleatorio y tabla comparativa.
+11. **MiniReto 11 (Más prestados y autocompletar):** `topPrestados` vs. `topPrestadosSeleccion` y `autocompletar` con búsqueda binaria ($O(\log n + k)$) y casos borde.
+12. **MiniReto 12 (Libro Abierto v1.0):** integración completa en `src/catalogo.js` sin `.sort()`, laboratorio de 5 algoritmos hasta `100.000` libros y documentación final.

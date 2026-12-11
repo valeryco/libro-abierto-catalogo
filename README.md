@@ -68,7 +68,13 @@ libro-abierto-catalogo/
 - Implementación de `topPrestados` (basado en `mergeSort`) y `topPrestadosSeleccion` ($O(k \cdot n)$) en `src/ordenamiento.js`, comparando `k = 10` y `k = 5.000` sobre `10.000` libros.
 - Implementación de `primeraPosicionPrefijo` y `autocompletar` ($O(\log n + k)$) en `src/busqueda.js` sobre el catálogo ordenado por título.
 
-### Cómo ejecutar el laboratorio (v0.2)
+## Libro Abierto v1.0 — Producto final
+
+Catálogo unificado de búsqueda y ordenamiento para la red de bibliotecas comunitarias del Valle de Aburrá, construido en JavaScript con algoritmos propios (búsqueda lineal, búsqueda binaria, Bubble Sort, Selection Sort, Insertion Sort, Merge Sort y Quick Sort).
+
+### Cómo ejecutar
 
 ```bash
+node src/catalogo.js
 node src/laboratorio.js
+node src/explorar.js

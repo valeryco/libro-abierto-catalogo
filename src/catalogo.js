@@ -3,95 +3,75 @@ const { generarCatalogo } = require("./generador");
 const {
   buscarPorTitulo,
   buscarPorAutor,
-  buscarPorPalabra,
-  ordenarPorIsbn,
   buscarPorIsbn,
   primeraPosicionIsbn,
+  autocompletar,
 } = require("./busqueda");
+const {
+  porAnio,
+  porAutor,
+  porPrestamosDesc,
+  mergeSort,
+  topPrestados,
+} = require("./ordenamiento");
 
-function crearBuscadorCatalogo(libros) {
-  const librosOrdenadosPorIsbn = ordenarPorIsbn(libros);
-
-  function consultar(tipo, valor) {
-    switch (tipo) {
-      case "titulo": {
-        const res = buscarPorTitulo(libros, valor);
-        return {
-          consulta: `titulo: "${valor}"`,
-          algoritmo: "Búsqueda lineal con retorno temprano",
-          encontrados: res.libro ? 1 : 0,
-          detalle: res.libro ? res.libro.titulo : null,
-          comparaciones: res.comparaciones,
-        };
-      }
-      case "autor": {
-        const res = buscarPorAutor(libros, valor);
-        return {
-          consulta: `autor: "${valor}"`,
-          algoritmo: "Búsqueda lineal exhaustiva",
-          encontrados: res.resultados.length,
-          detalle: `${res.resultados.length} libro(s)`,
-          comparaciones: res.comparaciones,
-        };
-      }
-      case "palabra": {
-        const res = buscarPorPalabra(libros, valor);
-        return {
-          consulta: `palabra: "${valor}"`,
-          algoritmo: "Búsqueda lineal + coincidencia en cadena",
-          encontrados: res.resultados.length,
-          detalle: `${res.resultados.length} título(s)`,
-          comparaciones: res.comparaciones,
-        };
-      }
-      case "isbn": {
-        const res = buscarPorIsbn(librosOrdenadosPorIsbn, valor);
-        return {
-          consulta: `isbn: "${valor}"`,
-          algoritmo: "Búsqueda binaria iterativa",
-          encontrados: res.libro ? 1 : 0,
-          detalle: res.libro ? res.libro.titulo : null,
-          comparaciones: res.comparaciones,
-        };
-      }
-      case "isbn-copias": {
-        const res = primeraPosicionIsbn(librosOrdenadosPorIsbn, valor);
-        return {
-          consulta: `isbn-copias: "${valor}"`,
-          algoritmo: "Búsqueda binaria primera ocurrencia + conteo derecha",
-          encontrados: res.copias,
-          detalle: res.libro ? `Primera en idx ${res.indicePrimera} (${res.copias} copia(s))` : "No encontrado",
-          comparaciones: res.comparaciones,
-        };
-      }
-      default:
-        throw new Error(`Tipo de consulta no soportado: ${tipo}`);
-    }
-  }
+function crearCatalogoV1(libros) {
+  const ordenadosPorIsbn = mergeSort(libros, (a, b) => a.isbn.localeCompare(b.isbn)).ordenado;
+  const ordenadosPorTitulo = mergeSort(libros, (a, b) =>
+    a.titulo.localeCompare(b.titulo, "es", { sensitivity: "base" })
+  ).ordenado;
 
   return {
     total: libros.length,
-    librosOrdenadosPorIsbn,
-    consultar,
+    ordenadosPorIsbn,
+    ordenadosPorTitulo,
+    buscarTitulo: (titulo) => buscarPorTitulo(libros, titulo),
+    buscarAutor: (autor) => buscarPorAutor(libros, autor),
+    buscarIsbn: (isbn) => buscarPorIsbn(ordenadosPorIsbn, isbn),
+    buscarIsbnConCopias: (isbn) => primeraPosicionIsbn(ordenadosPorIsbn, isbn),
+    sugerirTitulos: (prefijo, max = 5) => autocompletar(ordenadosPorTitulo, prefijo, max),
+    rankingMasPrestados: (k = 10) => topPrestados(libros, k),
+    exhibicionPorAnio: (limite = 10) => mergeSort(libros, porAnio).ordenado.slice(0, limite),
+    inventarioPorAutor: (limite = 10) => mergeSort(libros, porAutor).ordenado.slice(0, limite),
   };
 }
 
-// Ejecución principal: node src/catalogo.js
-const catalogo = generarCatalogo(10000, { copiasRepetidas: 3 });
-const buscador = crearBuscadorCatalogo(catalogo);
+function ejecutarDemostracion() {
+  const catalogoDatos = generarCatalogo(10000, { copiasRepetidas: 3 });
+  const app = crearCatalogoV1(catalogoDatos);
 
-const isbnConCopias = catalogo[0].isbn;
-const tituloEjemplo = catalogo[250].titulo;
-const autorEjemplo = catalogo[250].autor;
+  const muestraTitulo = catalogoDatos[50].titulo;
+  const muestraAutor = catalogoDatos[50].autor;
+  const muestraIsbnCopias = catalogoDatos[0].isbn;
 
-const reporte = [
-  buscador.consultar("titulo", `  ${tituloEjemplo.toUpperCase()}  `),
-  buscador.consultar("autor", autorEjemplo),
-  buscador.consultar("palabra", "Niebla"),
-  buscador.consultar("isbn", isbnConCopias),
-  buscador.consultar("isbn-copias", isbnConCopias),
-  buscador.consultar("isbn", "9780000000000"),
-];
+  console.log("=== LIBRO ABIERTO v1.0 — DEMOSTRACIÓN INTEGRADA ===");
+  console.log("1. Consulta por título:", app.buscarTitulo(`  ${muestraTitulo.toUpperCase()}  `));
+  console.log("2. Consulta por autor (total encontrados):", app.buscarAutor(muestraAutor).resultados.length);
+  console.log("3. Consulta por ISBN (con copias):", app.buscarIsbnConCopias(muestraIsbnCopias));
 
-console.log("=== Reporte Libro Abierto v0.1 (10.000 libros + 3 copias repetidas) ===");
-console.table(reporte);
+  console.log("\n4. Top 10 libros más prestados:");
+  console.table(
+    app.rankingMasPrestados(10).map((l, idx) => ({
+      puesto: idx + 1,
+      titulo: l.titulo,
+      autor: l.autor,
+      prestamos: l.prestamos,
+    }))
+  );
+
+  console.log("5. Autocompletar (3 ejemplos):");
+  console.log("Prefijo 'ca':", app.sugerirTitulos("ca", 5).map((l) => l.titulo));
+  console.log("Prefijo 'niebla':", app.sugerirTitulos("niebla", 5).map((l) => l.titulo));
+  console.log("Prefijo 'xyz-no-existe':", app.sugerirTitulos("xyz-no-existe", 5).map((l) => l.titulo));
+
+  console.log("\n6. Exhibición por año (primeros 8 más antiguos):");
+  console.table(
+    app.exhibicionPorAnio(8).map((l) => ({
+      anio: l.anio,
+      titulo: l.titulo,
+      isbn: l.isbn,
+    }))
+  );
+}
+
+ejecutarDemostracion();
