@@ -113,6 +113,57 @@ function invertir(comparar) {
   };
 }
 
+function mezclar(izquierda, derecha, comparar = porAnio) {
+  const resultado = [];
+  let i = 0;
+  let j = 0;
+  let comparaciones = 0;
+
+  while (i < izquierda.length && j < derecha.length) {
+    comparaciones++;
+    if (comparar(izquierda[i], derecha[j]) <= 0) {
+      resultado.push(izquierda[i]);
+      i++;
+    } else {
+      resultado.push(derecha[j]);
+      j++;
+    }
+  }
+
+  while (i < izquierda.length) {
+    resultado.push(izquierda[i]);
+    i++;
+  }
+
+  while (j < derecha.length) {
+    resultado.push(derecha[j]);
+    j++;
+  }
+
+  return { resultado, comparaciones };
+}
+
+function mergeSort(arreglo, comparar = porAnio) {
+  if (arreglo.length <= 1) {
+    return {
+      ordenado: [...arreglo],
+      comparaciones: 0,
+      intercambios: 0,
+    };
+  }
+
+  const medio = Math.floor(arreglo.length / 2);
+  const izqRes = mergeSort(arreglo.slice(0, medio), comparar);
+  const derRes = mergeSort(arreglo.slice(medio), comparar);
+  const mixRes = mezclar(izqRes.ordenado, derRes.ordenado, comparar);
+
+  return {
+    ordenado: mixRes.resultado,
+    comparaciones: izqRes.comparaciones + derRes.comparaciones + mixRes.comparaciones,
+    intercambios: mixRes.resultado.length,
+  };
+}
+
 module.exports = {
   porAnio,
   porAutor,
@@ -123,4 +174,6 @@ module.exports = {
   bubbleSort,
   selectionSort,
   insertionSort,
+  mergeSort,
+  mezclar
 };

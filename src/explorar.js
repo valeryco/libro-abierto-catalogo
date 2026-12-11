@@ -202,3 +202,19 @@ console.log(insertionSort(muestraLibros, invertir(porAnio)).ordenado.map((l) => 
 
 console.log("\n--- Muestra ordenada por préstamos descendentes (porPrestamosDesc) ---");
 console.log(insertionSort(muestraLibros, porPrestamosDesc).ordenado.map((l) => `${l.prestamos} - ${l.titulo}`));
+
+// Prueba MiniReto 9: Merge Sort (mezcla, árbol conceptual, comparaciones vs n*log2(n), estabilidad y 4000 libros)
+const { mezclar, mergeSort } = require("./ordenamiento");
+
+console.log("\n--- Prueba mezclar() ---");
+console.log(mezclar([1924, 1967, 2004, 2006], [1988, 1999, 2002, 2007], (a, b) => a - b));
+
+console.log("\n--- Árbol / ordenamiento años muestra con mergeSort ---");
+console.log(mergeSort([2006, 1967, 2004, 1924, 1999, 2007, 1988, 2002], (a, b) => a - b).ordenado);
+
+for (const n of [1000, 10000, 100000]) {
+  const datos = generarCatalogo(n);
+  const res = mergeSort(datos, porAnio);
+  const cota = Number((n * Math.log2(n)).toFixed(0));
+  console.log(`MergeSort n=${n}: comparaciones=${res.comparaciones}, n*log2(n)=~${cota}`);
+}
