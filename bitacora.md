@@ -122,3 +122,24 @@ Arreglo `muestraOrdenada` (índices `0` a `7`):
 | Palabra en título (`palabra`) | No | Búsqueda lineal con verificación de subcadena | $O(n)$ | Requiere inspeccionar el texto del título de cada libro. |
 | ISBN (`isbn`) | Sí (copia ordenada por ISBN) | Búsqueda binaria iterativa | $O(\log_2 n)$ | Reduce el rango a la mitad en cada paso sobre una clave ordenada única. |
 | ISBN con copias (`isbn-copias`) | Sí (copia ordenada por ISBN) | Búsqueda binaria de primera ocurrencia + recorrido derecho | $O(\log_2 n + k)$ | Ubica el inicio del bloque de copias en tiempo logarítmico y cuenta las `k` copias contiguas. |
+
+## MiniReto 4: Libro Abierto v0.1 — el buscador
+
+### 1. Evidencia del reporte (`10.000` libros + `3` copias repetidas = `10003` registros)
+
+- **Título normalizado (`"  TIEMPOS EN MEDIODÍA  "`):** encontrado (`"Tiempos en Mediodía"`) en `251` comparaciones con búsqueda lineal y retorno temprano.
+- **Autor (`"Julián Ríos"`):** `175` coincidencias en `10003` comparaciones (recorrido exhaustivo).
+- **Palabra (`"Niebla"`):** `1267` títulos coincidentes en `10003` comparaciones (recorrido exhaustivo + coincidencia en cadena).
+- **ISBN (`"9782858023035"`):** encontrado (`"Lluvias del Sur (Sede 3)"`) en `11` comparaciones con búsqueda binaria iterativa.
+- **ISBN con copias (`"9782858023035"`):** primera ocurrencia en el índice `2824` y `4` copias contadas hacia la derecha en `18` comparaciones totales.
+- **ISBN inexistente (`"9780000000000"`):** no encontrado (`null`) en `13` comparaciones.
+
+### 2. Tabla de decisión de algoritmos
+
+| Tipo de consulta | ¿Datos ordenados por ese campo? | Algoritmo elegido | Complejidad temporal | Justificación |
+| :--- | :--- | :--- | :--- | :--- |
+| Título exacto (`titulo`) | No | Búsqueda lineal con retorno temprano | $O(n)$ peor caso / $O(1)$ mejor caso | El catálogo no está ordenado por título; corta al hallar la primera coincidencia. |
+| Autor (`autor`) | No | Búsqueda lineal exhaustiva | $O(n)$ | Un autor puede tener múltiples libros; debe revisar todo el catálogo. |
+| Palabra en título (`palabra`) | No | Búsqueda lineal con verificación de subcadena | $O(n)$ | Requiere inspeccionar el texto del título de cada libro. |
+| ISBN (`isbn`) | Sí (copia ordenada por ISBN) | Búsqueda binaria iterativa | $O(\log_2 n)$ | Reduce el rango a la mitad en cada paso sobre una clave ordenada única. |
+| ISBN con copias (`isbn-copias`) | Sí (copia ordenada por ISBN) | Búsqueda binaria de primera ocurrencia + recorrido derecho | $O(\log_2 n + k)$ | Ubica el inicio del bloque de copias en tiempo logarítmico y cuenta las `k` copias contiguas. |
