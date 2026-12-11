@@ -47,3 +47,13 @@ libro-abierto-catalogo/
 
 - Implementación de comparadores `porAutor`, `porTitulo`, `porAutorYTitulo` (con `localeCompare` y `sensitivity: "base"`), `porPrestamosDesc` y el combinador `invertir(comparar)` en `src/ordenamiento.js`.
 - Verificación experimental de estabilidad entre Bubble Sort, Selection Sort e Insertion Sort, documentada con traza en `bitacora.md`.
+
+## Avance — MiniReto 8 (Libro Abierto v0.2 — Laboratorio de ordenamiento)
+
+- Módulo `src/ordenamiento.js` con `bubbleSort` (con salida temprana), `selectionSort` e `insertionSort`, comparadores (`porAnio`, `porAutor`, `porTitulo`, `porAutorYTitulo`, `porPrestamosDesc`) y el combinador `invertir`.
+- Laboratorio de rendimiento en `src/laboratorio.js` que evalúa tamaños `500`, `1.000`, `2.000` y `4.000` en cuatro estados (`aleatorio`, `ordenado`, `invertido`, `casi_ordenado`), verifica el orden automáticamente y compara contra `sort`.
+
+### Cómo ejecutar el laboratorio (v0.2)
+
+```bash
+node src/laboratorio.js

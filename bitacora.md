@@ -246,3 +246,16 @@ Arreglo inicial de años: `[1967, 1924, 2006, 2004, 1999, 2007, 1988, 2002]`
 - **Definición:** un algoritmo de ordenamiento es **estable** cuando conserva el orden relativo original entre registros que tienen el mismo valor en la clave por la que se ordena.
 - **Ejemplo en la red Libro Abierto:** si los bibliotecarios tienen el catálogo previamente ordenado por año de publicación (del más antiguo al más reciente) y luego lo ordenan por sede o por autor, un algoritmo estable garantiza que las obras de un mismo autor sigan apareciendo en orden cronológico sin tener que escribir un comparador compuesto nuevo.
 
+## MiniReto 8: Libro Abierto v0.2 — laboratorio de ordenamiento
+
+### 1. Crecimiento del tiempo al duplicar `n` y relación con $O(n^2)$
+
+- Al duplicar el tamaño de entrada `n` (por ejemplo de `500` a `1.000`, de `1.000` a `2.000` o de `2.000` a `4.000`), la cantidad total de comparaciones en los escenarios cuadráticos pasa de $\frac{n(n-1)}{2}$ a aproximadamente $4 \times \frac{n(n-1)}{2}$.
+- Por ello, en los estados exigentes (como `invertido` o `aleatorio` en Bubble Sort, Selection Sort e Insertion Sort), el tiempo de ejecución tiende a multiplicarse cerca de **4 veces** cada vez que se duplica `n`, confirmando el comportamiento cuadrático $O(n^2)$ frente al ordenamiento nativo del motor (`sort`), mucho más rápido en volúmenes crecientes.
+
+### 2. Recomendaciones por proceso en la red de bibliotecas
+
+- **Reordenamiento nocturno de 10.000 libros:** **No usar** Bubble Sort, Selection Sort ni Insertion Sort en producción. Para `10.000` registros, $O(n^2)$ implica decenas de millones de comparaciones/operaciones en los casos exigentes; conviene usar algoritmos más eficientes como `sort` del lenguaje o algoritmos $O(n \log n)$ (como Merge Sort / Quick Sort que se abordan en la siguiente etapa).
+- **Inserción diaria de libros nuevos al catálogo:** **Insertion Sort** (o mantener ordenado e insertar en posición) es el más adecuado entre los algoritmos básicos cuando el catálogo ya viene casi ordenado y se añaden pocos libros nuevos, porque realiza pocos desplazamientos y se acerca a un comportamiento lineal en escenarios favorables.
+- **Listas pequeñas de exhibición (20 libros):** **Cualquiera de los tres algoritmos básicos** (`bubbleSort`, `selectionSort` o `insertionSort`) es viable porque para $n = 20$ el número total de comparaciones es muy reducido ($\frac{20 \times 19}{2} = 190$ como máximo), siendo **Insertion Sort** o **Bubble Sort** (con salida temprana) buenas opciones si además interesa conservar estabilidad.
+
