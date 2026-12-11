@@ -27,7 +27,35 @@
 - **Por autor:** devuelve **varios** libros (todos los títulos asociados al autor buscado, o un arreglo vacío si no hay coincidencias).
 - **Por ISBN:** identifica un ejemplar o edición específica; devuelve **uno** en catálogos sin duplicados, aunque en el MiniReto 4 se contemplan copias repetidas en distintas sedes.
 
-## Avance — MiniReto 2 (Búsqueda lineal)
+## MiniReto 2: Buscar sin orden — búsqueda lineal
 
-- Implementación de `buscarPorTitulo`, `buscarPorAutor` y `buscarPorPalabra` en `src/busqueda.js` usando ciclos `for` y normalización de texto (sin usar `.find()`, `.filter()`, `.indexOf()` ni `.includes()` sobre arreglos).
-- Pruebas de comparaciones y traza de `"Delirio"` integradas en `src/explorar.js`.
+### 1. Por qué `buscarPorAutor` recorre el catálogo completo
+
+- Un mismo autor puede tener varios libros registrados en distintas posiciones del arreglo.
+- Si nos detuviéramos en la primera coincidencia, perderíamos el resto de obras del autor. Por eso `buscarPorAutor` evalúa todos los elementos (`n` comparaciones).
+
+### 2. Cuándo la búsqueda lineal es la única opción posible
+
+- Cuando el arreglo **no está ordenado** por el campo consultado (como título, autor o palabra clave) y no se va a ordenar previamente.
+- Cuando se buscan **coincidencias parciales** (como `buscarPorPalabra`, que revisa si el título contiene una subcadena) o **múltiples resultados** dispersos en la estructura.
+
+### 3. Traza de `"Delirio"` en la muestra de 8 libros
+
+| Paso | Índice (`i`) | Título evaluado | Coincide con `"delirio"` | Comparaciones acumuladas |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | `0` | Cien años de soledad | No | 1 |
+| 2 | `1` | La vorágine | No | 2 |
+| 3 | `2` | El olvido que seremos | No | 3 |
+| 4 | `3` | Delirio | Sí (retorna y corta el ciclo) | 4 |
+
+### 4. Comparaciones de `buscarPorTitulo` (mejor, medio, peor caso y Big O)
+
+| Tamaño (`n`) | Primero — Mejor caso $O(1)$ | Medio — Caso intermedio | Último — Peor caso $O(n)$ | No existe — Peor caso $O(n)$ |
+| :--- | :--- | :--- | :--- | :--- |
+| `100` | `1` | `51` | `31` | `100` |
+| `1.000` | `1` | `114` | `94` | `1000` |
+| `10.000` | `1` | `55` | `39` | `10000` |
+
+- **Mejor caso $O(1)$:** el libro está en el índice `0`; toma **1 comparación** sin importar el tamaño del catálogo.
+- **Caso promedio:** cuando el libro existe y su posición es uniforme, suele requerir alrededor de $n / 2$ comparaciones (crece linealmente, $O(n)$).
+- **Peor caso $O(n)$:** el libro está al final o no existe, por lo que se revisan los `n` elementos.
